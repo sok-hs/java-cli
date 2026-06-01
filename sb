@@ -1,0 +1,17 @@
+#!/bin/bash
+
+if [ ! -f "pom.xml" ]; then
+    echo " ❌  Error: Run this command from the project root folder"
+    exit 1
+fi
+
+# Run Spring Boot CLI with minimal logging
+mvn spring-boot:run -q \
+  -Dspring-boot.run.fork=false \
+  -Dspring-boot.run.jvmArguments="\
+    -Dlogging.level.root=ERROR \
+    -Dlogging.level.org.springframework=ERROR \
+    -Dlogging.level.com.zaxxer.hikari=ERROR \
+    -Dspring.main.banner-mode=off \
+    -Dspring.output.ansi.enabled=never" \
+  -Dspring-boot.run.arguments="$*"
